@@ -1,0 +1,20 @@
+{
+  "salaryCurrency": "USD",
+  "remoteOption": "",
+  "employmentType": "full_time",
+  "equalOpportunityStatement": "We are an equal opportunity employer.",
+  "showSalary": true,
+  "_id": "69f783e867ad937e8d45f929",
+  "title": "Senior Full Stack Engineer",
+  "company": "HireFlow",
+  "dept": "Engineering",
+  "type": "Full-time",
+  "status": "Active",
+  "indeedStatus": "Live",
+  "count": 42,
+  "tags": [
+    "Indeed",
+    "LinkedIn"
+  ],
+  "__v": 0
+}

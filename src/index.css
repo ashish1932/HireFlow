@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00a8a8; /* HireFlow Teal */
+  --color-primary-light: #e0f7f7;
+  --color-primary-dark: #008080;
+  --color-secondary: #6c757d;
+  --color-secondary-light: #f8f9fa;
+  --color-success: #28a745;
+  --color-success-bg: #d4edda;
+  --color-warning: #ffc107;
+  --color-danger: #dc3545;
+  --color-bg-main: #f4f7f6;
+  --color-bg-surface: #ffffff;
+  --color-border-subtle: #dee2e6;
+  --color-text-main: #333333;
+  --color-text-muted: #6c757d;
+
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  
+  --shadow-soft: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+@layer base {
+  :root {
+    --primary: #00a8a8;
+    --primary-light: #e0f7f7;
+    --secondary: #6c757d;
+    --secondary-light: #f8f9fa;
+    --success: #28a745;
+    --success-bg: #d4edda;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --bg-main: #f4f7f6;
+    --bg-surface: #ffffff;
+    --border-subtle: #dee2e6;
+    --text-main: #333333;
+    --text-muted: #6c757d;
+    --transition-smooth: all 0.2s ease-in-out;
+  }
+
+  body {
+    @apply bg-bg-main text-text-main font-['Outfit',_sans-serif] antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-['Outfit',_sans-serif] font-semibold text-slate-800;
+  }
+}
+
+@layer components {
+  .hireflow-header-bar {
+    @apply bg-[#00a8a8] text-white px-4 py-2 flex items-center justify-between rounded-t-lg;
+  }
+
+  .hireflow-table-container {
+    @apply w-full bg-white rounded-lg shadow-soft overflow-hidden border border-border-subtle;
+  }
+
+  .hireflow-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .hireflow-table th {
+    @apply px-4 py-3 font-semibold text-[#495057] bg-[#f8f9fa] border-b border-border-subtle;
+  }
+
+  .hireflow-table td {
+    @apply px-4 py-3 border-b border-[#f1f3f5] align-middle text-[#495057];
+  }
+
+  .hireflow-table tr:hover {
+    @apply bg-[#f8f9fa];
+  }
+
+  .hireflow-sidebar-item {
+    @apply flex items-center gap-3 px-4 py-2.5 transition-all duration-200 border-l-4 border-transparent;
+  }
+
+  .hireflow-sidebar-item.active {
+    @apply bg-[#f1f3f5] border-l-[#00a8a8] text-[#00a8a8] font-semibold;
+  }
+
+  .hireflow-sidebar-item:not(.active):hover {
+    @apply bg-[#f8f9fa] text-slate-900;
+  }
+
+  .hireflow-form-group {
+    @apply mb-4;
+  }
+
+  .hireflow-label {
+    @apply block text-[13px] font-medium text-[#495057] mb-1;
+  }
+
+  .hireflow-input {
+    @apply w-full px-3 py-2 rounded border border-[#ced4da] bg-white text-sm outline-none transition-all duration-200 focus:border-[#00a8a8] focus:ring-1 focus:ring-[#00a8a8]/20;
+  }
+
+  .hireflow-btn-primary {
+    @apply bg-[#00a8a8] text-white px-4 py-2 rounded font-medium text-sm hover:bg-[#008c8c] transition-colors shadow-sm flex items-center gap-2;
+  }
+
+  .hireflow-btn-outline {
+    @apply bg-white text-[#00a8a8] border border-[#00a8a8] px-4 py-2 rounded font-medium text-sm hover:bg-[#e0f7f7] transition-colors;
+  }
+
+  .hireflow-card {
+    @apply bg-white border border-border-subtle rounded-lg shadow-soft overflow-hidden;
+  }
+
+  .hireflow-card-header {
+    @apply bg-[#f8f9fa] border-b border-border-subtle px-4 py-3 font-semibold text-slate-700;
+  }
+
+  .hireflow-badge {
+    @apply px-2 py-0.5 rounded-full text-[11px] font-bold uppercase;
+  }
+
+  /* Modal System */
+  .modal-overlay {
+    @apply fixed inset-0 bg-slate-900/60 backdrop-blur-[4px] z-[9999] flex items-center justify-center p-4;
+  }
+
+  .modal-content {
+    @apply bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col;
+  }
+
+  /* Custom scrollbar for hireflow look */
+  .hireflow-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #dee2e6 transparent;
+  }
+  
+  .hireflow-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .hireflow-scrollbar::-webkit-scrollbar-track {
+    background: #f8f9fa;
+  }
+  
+  .hireflow-scrollbar::-webkit-scrollbar-thumb {
+    background: #ced4da;
+    border-radius: 10px;
+  }
+  
+  .hireflow-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #adb5bd;
+  }
+
+  /* Senior UI Aliases - Defined directly to avoid @apply issues */
+  .btn-senior {
+    @apply bg-white text-[#00a8a8] border border-[#00a8a8] px-4 py-2 rounded font-medium text-sm hover:bg-[#e0f7f7] transition-colors flex items-center justify-center transition-all duration-200;
+  }
+  .btn-senior.btn-primary {
+    @apply bg-[#00a8a8] text-white px-4 py-2 rounded font-medium text-sm hover:bg-[#008c8c] transition-colors shadow-sm flex items-center gap-2;
+  }
+  .card-senior {
+    @apply bg-white border border-border-subtle rounded-lg shadow-soft overflow-hidden p-5;
+  }
+  .input-senior {
+    @apply w-full px-3 py-2 rounded border border-[#ced4da] bg-white text-sm outline-none transition-all duration-200 focus:border-[#00a8a8] focus:ring-1 focus:ring-[#00a8a8]/20;
+  }
+  .form-group-senior {
+    @apply mb-4;
+  }
+  .form-group {
+    @apply mb-4;
+  }
+  .form-input {
+    @apply w-full px-3 py-2 rounded border border-[#ced4da] bg-white text-sm outline-none transition-all duration-200 focus:border-[#00a8a8] focus:ring-1 focus:ring-[#00a8a8]/20;
+  }
+  .form-label {
+    @apply block text-[13px] font-medium text-[#495057] mb-1;
+  }
+}
+
+
